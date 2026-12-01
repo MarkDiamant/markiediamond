@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dreamy Joe | Markie Diamond</title>
+  <meta name="description" content="Dreamy Joe – rhyming bedtime animal adventures with gentle life lessons. By Markie Diamond.">
+  <link rel="canonical" href="https://markiediamond.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Markie Diamond">
+  <meta property="og:title" content="Dreamy Joe – bedtime stories children ask for again and again">
+  <meta property="og:description" content="Gentle, rhyming animal adventures for ages 3–7. Bundle and save: all 8 books for £44.99 – less than £6 a book.">
+  <meta property="og:url" content="https://markiediamond.com/">
+  <meta property="og:image" content="https://markiediamond.com/assets-covers.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dreamy Joe – bedtime stories children ask for again and again">
+  <meta name="twitter:description" content="Gentle, rhyming animal adventures for ages 3–7. Bundle and save: all 8 books for £44.99.">
+  <meta name="twitter:image" content="https://markiediamond.com/assets-covers.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#1f2937;
+      --muted:#4b5563;
+      --card:#ffffff;
+      --shadow:0 18px 40px rgba(0,0,0,.12);
+      --shadow2:0 12px 26px rgba(0,0,0,.16);
+      --pink:#ff5fa2;
+      --blue:#3b82f6;
+      --mint:#34d399;
+      --lav:#a78bfa;
+      --gold:#fbbf24;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Fredoka", system-ui, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 15% 0%, #ffffff 0%, #f7fbff 40%, #fdf4ff 100%);
+      overflow-x:hidden;
+    }
+
+    .dusk{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-4;
+      background:
+        linear-gradient(to bottom, rgba(10, 40, 110, .22) 0%, rgba(10, 40, 110, .08) 22%, rgba(10, 40, 110, 0) 46%),
+        radial-gradient(1200px 520px at 50% 0%, rgba(26, 86, 219, .18), transparent 58%),
+        radial-gradient(900px 480px at 20% 10%, rgba(167, 139, 250, .16), transparent 60%);
+    }
+
+    .stars{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-3;
+      background-image:
+        radial-gradient(rgba(255,255,255,.95) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,.75) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,.55) 1px, transparent 1px);
+      background-size: 42px 42px, 70px 70px, 110px 110px;
+      background-position: 0 0, 18px 30px, 45px 14px;
+      opacity:.42;
+      mix-blend-mode: overlay;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.9) 30%, rgba(0,0,0,0) 55%);
+              mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.9) 30%, rgba(0,0,0,0) 55%);
+    }
+
+    .cloud{
+      position:fixed;
+      width:440px; height:170px;
+      background:rgba(255,255,255,.9);
+      border-radius:999px;
+      box-shadow:0 20px 40px rgba(0,0,0,.1);
+      z-index:-2;
+      opacity:.95;
+    }
+    .cloud::before,
+    .cloud::after{
+      content:"";
+      position:absolute;
+      background:rgba(255,255,255,.92);
+      border-radius:999px;
+    }
+    .cloud::before{ width:190px; height:140px; top:-65px; left:65px; }
+    .cloud::after { width:235px; height:160px; top:-75px; right:55px; }
+
+    .c1{top:55px; left:-160px}
+    .c2{top:220px; right:-180px}
+    .c3{bottom:120px; left:10%}
+    .c4{bottom:40px; right:14%; width:520px; opacity:.88}
+
+    .wrap{max-width:1150px; margin:0 auto; padding:22px}
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .brand{
+      font-size:34px;
+      font-weight:700;
+      background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      margin-bottom:22px;
+      align-items:start;
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:26px;
+    }
+
+    h1{
+      margin:0 0 18px;
+      padding-top:12px;
+      padding-bottom:6px;
+      font-size:72px;
+      line-height:1.15;
+      background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue),var(--mint));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .byline{
+      font-size:18px;
+      color:var(--muted);
+      font-weight:700;
+      margin:0 0 10px;
+    }
+
+    .hook{
+      margin:10px 0 12px;
+      font-size:25px;
+      font-weight:700;
+      color:#0f172a;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .sparkle{
+      color:var(--gold);
+      text-shadow:0 6px 18px rgba(251,191,36,.25);
+    }
+
+    .desc{
+      font-size:20px;
+      margin:0 0 12px;
+      color:#334155;
+      line-height:1.42;
+    }
+    .desc strong{color:#0f172a}
+
+    .heroBtns{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:14px;
+      justify-content:center;
+    }
+
+    .btn{
+      padding:14px 22px;
+      border-radius:16px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-block;
+      color:#fff;
+      transition:transform .08s ease, filter .12s ease;
+      font-size:16px;
+      min-width:190px;
+      text-align:center;
+    }
+    .btn:hover{transform:translateY(-1px); filter:brightness(1.02)}
+    .btn:active{transform:translateY(0px); filter:brightness(.98)}
+    .uk{background:linear-gradient(135deg,var(--pink),var(--lav))}
+    .us{background:linear-gradient(135deg,var(--blue),var(--mint))}
+    .dark{background:linear-gradient(135deg,#0f172a,#334155)}
+
+    .starterTitle{
+      font-size:18px;
+      font-weight:700;
+      color:#0f172a;
+      margin:0 0 8px;
+      line-height:1.25;
+    }
+
+    .starterText{
+      margin:0;
+      color:#334155;
+      font-size:16px;
+      line-height:1.35;
+      font-weight:500;
+    }
+
+    .bundleRow{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      align-items:center;
+    }
+    .bundleImg{
+      width:100%;
+      border-radius:14px;
+      box-shadow:0 14px 28px rgba(0,0,0,.16);
+      background:transparent;
+      display:block;
+    }
+    .bundleBtns{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .bundleBtns .btn{
+      min-width:0;
+      width:100%;
+    }
+
+    .joeCard{
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      padding:20px 26px;
+    }
+    .joeImg{
+      width:100%;
+      max-width:300px;
+      max-height:335px;
+      object-fit:contain;
+      border-radius:14px;
+      background:#fff;
+      display:block;
+      margin:0 auto;
+    }
+    .joeBulk{
+      margin-top:2px;
+      padding:14px 14px 12px;
+      border-radius:16px;
+      background:linear-gradient(135deg, rgba(15,23,42,.06), rgba(15,23,42,.02));
+      border:1px solid rgba(15,23,42,.06);
+      text-align:center;
+      width:100%;
+    }
+    .joeBulkNote{
+      margin:0;
+      color:#334155;
+      font-size:15px;
+      line-height:1.35;
+      font-weight:700;
+    }
+    .joeBulk .btn{
+      margin:10px auto 0;
+      min-width:0;
+      width:100%;
+      max-width:320px;
+    }
+
+    .starterPrice{margin:2px 0 10px;font-size:17px}
+    .starterPrice strong{font-size:22px}
+    .priceNote{color:var(--muted);font-size:13px}
+    .bundleSection{
+      margin-top:22px;
+    }
+
+    .bundleGrid3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      align-items:start;
+    }
+
+    .bundleCard{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      height:100%;
+    }
+
+    .bundleCard .starterTitle{
+      min-height:48px;
+    }
+
+    .bundleCard .starterText{
+      margin-bottom:12px;
+      min-height:72px;
+    }
+
+    .bundleCard .bundleRow{
+      grid-template-columns:1fr;
+      gap:12px;
+      margin-top:0;
+      align-items:start;
+      flex:1;
+    }
+
+    .bundleCard .bundleImg{
+      max-width:100%;
+      max-height:150px;
+      width:auto;
+      margin:0 auto;
+    }
+
+    .bundleCard .bundleBtns{
+      margin-top:auto;
+    }
+
+    .covers{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .cover{
+      position:relative;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 14px 28px rgba(0,0,0,.20);
+      transform:rotate(-2deg);
+      background:#fff;
+    }
+    .cover:nth-child(even){transform:rotate(2deg)}
+    .cover img{width:100%; display:block; transition:transform .18s ease}
+    .cover:hover img{transform:scale(1.03)}
+
+    .overlay{
+      position:absolute;
+      inset:auto 10px 10px 10px;
+      display:flex;
+      gap:10px;
+      opacity:0;
+      transform:translateY(6px);
+      transition:opacity .18s ease, transform .18s ease;
+      pointer-events:none;
+    }
+    .cover:hover .overlay{opacity:1; transform:translateY(0); pointer-events:auto}
+
+    .overlay a{
+      flex:1;
+      text-align:center;
+      padding:10px 10px;
+      border-radius:12px;
+      font-weight:700;
+      text-decoration:none;
+      color:#fff;
+      box-shadow:var(--shadow2);
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      font-size:14px;
+    }
+    .overlay .ukBtn{background:linear-gradient(135deg,var(--pink),var(--lav))}
+    .overlay .usBtn{background:linear-gradient(135deg,var(--blue),var(--mint))}
+
+    .sectionTitle{
+      margin:26px 0 10px;
+      font-size:22px;
+      font-weight:700;
+      color:#0f172a;
+    }
+
+    .quote{
+      margin:28px 0 0;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:20px;
+    }
+    .starsText{
+      font-size:22px;
+      color:var(--gold);
+      letter-spacing:1px;
+      text-shadow:0 6px 18px rgba(251,191,36,.22);
+    }
+    .quoteText{
+      font-size:17px;
+      margin:10px 0 6px;
+      color:#0f172a;
+      line-height:1.32;
+    }
+    .quoteBy{
+      color:var(--muted);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .quote.single{
+      grid-template-columns:1fr;
+      max-width:640px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    .reviewSection{
+      margin-top:30px;
+      text-align:center;
+    }
+    .reviewHead{
+      margin:0;
+      font-size:34px;
+      letter-spacing:-.5px;
+    }
+    .reviewSub{
+      margin:8px 0 18px;
+      color:var(--muted);
+      font-weight:700;
+      font-size:17px;
+    }
+    .reviewGrid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      text-align:left;
+    }
+    .reviewCard{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .reviewCard .starsText{
+      font-size:16px;
+    }
+    .reviewText{
+      font-size:15px;
+      line-height:1.5;
+      color:#0f172a;
+    }
+    .reviewName{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      margin-top:auto;
+    }
+    .reviewMore{
+      margin:16px 0 0;
+    }
+    .reviewMore a{
+      color:var(--blue);
+      font-weight:700;
+    }
+
+    .contactBio{
+      margin:10px 0 14px;
+      font-size:15px;
+      color:#334155;
+      line-height:1.38;
+      font-weight:500;
+    }
+
+    .contactBtn{
+      width:100%;
+      padding:14px 18px;
+      border-radius:16px;
+      border:none;
+      background:#fff;
+      box-shadow:var(--shadow);
+      font-weight:700;
+      cursor:pointer;
+      font-size:15px;
+      text-align:left;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .contactBtn .label{font-weight:700;color:#0f172a;white-space:nowrap;}
+    .contactBtn .email{font-weight:700;color:var(--blue);overflow:hidden;text-overflow:ellipsis;}
+    .contactBtn .hint{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap;}
+
+    footer{
+      margin-top:22px;
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .diamant-footer-credit{margin-left:auto;display:inline-flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:inherit;text-decoration:none;width:max-content;white-space:nowrap}.diamant-footer-brand{display:inline-flex;align-items:center;justify-content:center;gap:8px}.diamant-footer-brand .built-label{font-size:11px;font-weight:500}.diamant-footer-brand img{height:auto;width:100px;border-radius:4px;background:#172536;padding:3px 5px}.diamant-footer-credit .credit-tag{font-size:9px;line-height:1.25;font-weight:400}.diamant-footer-credit .credit-cta{font-size:10px;line-height:1.25;font-weight:700;color:#22c55e}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .quote{grid-template-columns:1fr}
+      .covers{grid-template-columns:repeat(2,1fr)}
+      .bundleGrid3{grid-template-columns:1fr}
+      .reviewGrid{grid-template-columns:1fr}
+      .reviewHead{font-size:28px}
+      h1{font-size:56px}
+      .hook{font-size:21px}
+      .desc{font-size:17px}
+      .byline{font-size:16px}
+      .btn{min-width:0; width:auto}
+      .heroBtns{justify-content:flex-start}
+
+      html, body{overflow-x:hidden}
+
+      .bundleRow{grid-template-columns:1fr}
+      .bundleBtns{flex-direction:column}
+
+      .overlay{
+        opacity:1;
+        transform:none;
+        pointer-events:auto;
+        position:static;
+        margin:10px 10px 12px;
+        gap:8px;
+      }
+      .overlay a{
+        padding:8px 10px;
+        border-radius:12px;
+        font-size:12px;
+        box-shadow:0 10px 18px rgba(0,0,0,.14);
+      }
+
+      .joeBulk{
+        text-align:left;
+      }
+      .joeBulk .btn{
+        width:100%;
+        max-width:none;
+      }
+
+      .contactBtn{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:6px;
+        white-space:normal;
+      }
+      .contactBtn .label{white-space:normal}
+      .contactBtn .email{
+        width:100%;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        white-space:nowrap;
+      }
+      .contactBtn .hint{
+        width:100%;
+        text-align:left;
+        white-space:normal;
+      }
+      footer{flex-direction:column;gap:10px}.diamant-footer-credit{align-self:flex-end}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dusk"></div>
+  <div class="stars"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">Markie Diamond</div>
+      <div></div>
+    </div>
+
+    <div class="hero">
+      <div class="card">
+        <h1>Dreamy Joe</h1>
+
+        <div class="byline">By Markie Diamond — creating gentle, rhyming animal adventures for little dreamers.</div>
+
+        <div class="hook">
+          Bedtime stories children ask for again and again — and parents love reading too
+          <span class="sparkle">✨</span>
+        </div>
+
+        <div class="desc">
+          When Joe goes to sleep, his imagination takes over.
+          Each night, he dreams he becomes a different animal — discovering feelings, friendships,
+          and gentle life lessons along the way.
+        </div>
+
+        <div class="desc">
+          <strong>Warm, rhythmic stories written in gentle rhyme</strong> — perfect for reading aloud.
+        </div>
+
+        <div class="heroBtns">
+          <a class="btn uk" id="heroUk" href="https://www.amazon.co.uk/stores/Markie-Diamond/author/B0GFX6V2F8" target="_blank" rel="noopener">Buy the books on Amazon</a>
+          <a class="btn us" href="#bundles">Get the full set of 8 – £44.99</a>
+        </div>
+      </div>
+
+      <div class="card joeCard">
+        <img class="joeImg" src="assets-joe.png" alt="Dreamy Joe character">
+
+        <div class="joeBulk">
+          <p class="joeBulkNote">
+            Ordering for a school or nursery, planning a bulk order, or interested in a collaboration?
+          </p>
+
+          <a class="btn dark" href="#contact" id="bulkScroll">Get in touch</a>
+
+          <p class="joeBulkNote" style="margin-top:10px;">
+            Drop us a message and we’ll get back to you.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bundleSection" id="bundles">
+      <div class="bundleGrid3">
+        <div class="bundleCard">
+          <div class="starterTitle">
+            Dreamy Joe – The First Adventures<br>(Books 1–4)
+          </div>
+
+          <p class="starterText">
+            The first four Dreamy Joe adventures — gentle, rhyming bedtime stories for ages 3–7. Available as single books on Amazon.
+          </p>
+
+          <div class="bundleRow">
+            <img class="bundleImg" src="Bundle-1-4.png" alt="Dreamy Joe Books 1–4 covers">
+
+            <div class="bundleBtns">
+              <a class="btn uk" href="https://www.amazon.co.uk/stores/Markie-Diamond/author/B0GFX6V2F8" target="_blank" rel="noopener">
+                Amazon UK
+              </a>
+
+              <a class="btn us" href="https://www.amazon.com/author/markiediamond" target="_blank" rel="noopener">
+                Amazon US
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bundleCard">
+          <div class="starterTitle">
+            Dreamy Joe – The Next Adventures<br>(Books 5–8)
+          </div>
+
+          <p class="starterText">
+            The next four Dreamy Joe adventures — more animals, gentle lessons, and bedtime favourites. Available as single books on Amazon.
+          </p>
+
+          <div class="bundleRow">
+            <img class="bundleImg" src="Bundle-5-8.png" alt="Dreamy Joe Books 5–8 covers">
+
+            <div class="bundleBtns">
+              <a class="btn uk" href="https://www.amazon.co.uk/stores/Markie-Diamond/author/B0GFX6V2F8" target="_blank" rel="noopener">
+                Amazon UK
+              </a>
+
+              <a class="btn us" href="https://www.amazon.com/author/markiediamond" target="_blank" rel="noopener">
+                Amazon US
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bundleCard">
+          <div class="starterTitle">
+            Dreamy Joe – The Complete Collection<br>(Books 1–8)
+          </div>
+
+          <p class="starterText">
+            The full Dreamy Joe series in one beautiful bundle — ideal for families, gifts, nurseries, and schools.
+          </p>
+
+          <p class="starterPrice"><strong>£44.99</strong> for all 8 books <span class="priceNote">(about £5.60 a book – Amazon £75+)</span></p>
+
+          <p class="priceNote">Posted directly by the author — the 8 individual books sent together (no box).</p>
+
+          <div class="bundleRow">
+            <img class="bundleImg" src="Bundle-1-8.png" alt="Dreamy Joe Complete Collection bundle">
+
+            <div class="bundleBtns">
+              <a class="btn uk" href="https://buy.stripe.com/14A5kwfVR5aC4Hk8AL8so04" target="_blank" rel="noopener">
+                Buy 1–8 (UK)
+              </a>
+
+              <a class="btn us" href="https://buy.stripe.com/8x2bIU3959qS7TwaIT8so05" target="_blank" rel="noopener">
+                Buy 1–8 (US)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sectionTitle">Explore the Dreamy Joe Stories</div>
+
+    <div class="covers">
+      <div class="cover" data-book="1">
+        <img src="assets-covers-1.png" alt="Dreamy Joe & Anxious Ant">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/dp/106827400X" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" href="https://www.amazon.com/dp/106827400X" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+
+      <div class="cover" data-book="2">
+        <img src="assets-covers-2.png" alt="Dreamy Joe & Cheery Croc">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/dp/1068274018" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" href="https://www.amazon.com/dp/1068274018" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+
+      <div class="cover" data-book="3">
+        <img src="assets-covers-3.png" alt="Dreamy Joe & Easy Elephant">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/dp/1068274026" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" href="https://www.amazon.com/dp/1068274026" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+
+      <div class="cover" data-book="4">
+        <img src="assets-covers-4.png" alt="Dreamy Joe & Daring Dolphin">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/dp/1068274034" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" href="https://www.amazon.com/dp/1068274034" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+
+      <div class="cover" data-book="5">
+        <img src="assets-covers-5.png" alt="Dreamy Joe & Grumpy Giraffe">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/dp/1068274050" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" data-link="us" href="https://www.amazon.com/dp/1068274050" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+
+      <div class="cover" data-book="6">
+        <img src="assets-covers-6.png" alt="Dreamy Joe & Graceful Gorilla">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/gp/product/1068274042" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" data-link="us" href="https://www.amazon.com/Dreamy-Graceful-Gorilla-Markie-Diamond/dp/1068274042/" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+
+      <div class="cover" data-book="7">
+        <img src="assets-covers-7.png" alt="Dreamy Joe & Patient Penguin">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/dp/1068274069" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" data-link="us" href="https://www.amazon.com/dp/1068274069" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+
+      <div class="cover" data-book="8">
+        <img src="assets-covers-8.png" alt="Dreamy Joe & Tolerant Tiger">
+        <div class="overlay">
+          <a class="ukBtn" data-link="uk" href="https://www.amazon.co.uk/dp/1068274077" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="usBtn" data-link="us" href="https://www.amazon.com/dp/1068274077" target="_blank" rel="noopener">Amazon US</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviewSection" id="reviews">
+      <h2 class="reviewHead">Loved by little dreamers</h2>
+      <p class="reviewSub">★★★★★ Five stars from 7 reviews on Amazon</p>
+
+      <div class="reviewGrid">
+        <div class="reviewCard">
+          <div class="starsText">★★★★★</div>
+          <div class="reviewText">“Perfect for bedtime! Really sweet bedtime story, my kid liked the rhyming and the animal. Nice and calm before sleep.”</div>
+          <div class="reviewName">— BL, Amazon review</div>
+        </div>
+
+        <div class="reviewCard">
+          <div class="starsText">★★★★★</div>
+          <div class="reviewText">“Adorable. Perfect for bedtime. Delightful. A great message of resilience, perseverance and creativity.”</div>
+          <div class="reviewName">— Rosie, Amazon review</div>
+        </div>
+
+        <div class="reviewCard">
+          <div class="starsText">★★★★★</div>
+          <div class="reviewText">“Easy to read, with a great message for kids and adults alike.”</div>
+          <div class="reviewName">— Abi, Amazon review</div>
+        </div>
+
+        <div class="reviewCard">
+          <div class="starsText">★★★★★</div>
+          <div class="reviewText">“A gentle, engaging story with a powerful message. I’d definitely recommend this book to other parents and carers.”</div>
+          <div class="reviewName">— Ben, Amazon review</div>
+        </div>
+
+        <div class="reviewCard">
+          <div class="starsText">★★★★★</div>
+          <div class="reviewText">“Great message of resilience and positivity, my grandson loved it! A good length story — will definitely buy it again as a gift.”</div>
+          <div class="reviewName">— Zisi, Amazon review</div>
+        </div>
+
+        <div class="reviewCard">
+          <div class="starsText">★★★★★</div>
+          <div class="reviewText">“Fantastic book, and a great bedtime read for the kids!”</div>
+          <div class="reviewName">— Miriam M, Amazon review</div>
+        </div>
+      </div>
+
+      <p class="reviewMore"><a id="reviewLink" href="https://www.amazon.co.uk/stores/Markie-Diamond/author/B0GFX6V2F8" target="_blank" rel="noopener">Read the reviews on Amazon</a></p>
+    </div>
+
+    <div class="quote single">
+      <div class="card" id="contact">
+        <strong>Contact</strong>
+        <div class="contactBio">
+          Markie Diamond writes gentle, rhyming picture books designed for calm, cosy reading. The Dreamy Joe series follows Joe’s nightly animal dreams — each one bringing a small lesson and a smile.
+        </div>
+
+        <button class="contactBtn" id="emailBtn" type="button">
+          <span style="display:flex; flex-direction:column; gap:2px; min-width:0; width:100%;">
+            <span class="label">Email Markie</span>
+            <span class="email">markie@markiediamond.com</span>
+          </span>
+          <span class="hint" id="emailHint">Click to copy</span>
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <div>© <span id="y"></span> Markie Diamond Books</div>
+      <a href="https://diamantsolutions.co.uk" target="_blank" rel="noopener" class="diamant-footer-credit">
+        <span class="diamant-footer-brand"><span class="built-label">Built by</span><img src="https://www.samcerts.co.uk/diamant-solutions-logo.svg" alt="Diamant Solutions"></span>
+        <span class="credit-tag">Websites. Software. Business Advisory.</span>
+        <strong class="credit-cta">Want something built?</strong>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (href === "#") e.preventDefault();
+    });
+
+    const AMAZON_UK_HOME = "https://www.amazon.co.uk/stores/Markie-Diamond/author/B0GFX6V2F8";
+    const AMAZON_US_HOME = "https://www.amazon.com/author/markiediamond";
+
+    const heroUkBtn = document.getElementById("heroUk");
+    if (heroUkBtn) heroUkBtn.href = AMAZON_UK_HOME;
+
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    function smoothToContact(e){
+      e.preventDefault();
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("bulkScroll").addEventListener("click", smoothToContact);
+
+    const emailBtn = document.getElementById("emailBtn");
+    const emailHint = document.getElementById("emailHint");
+    emailBtn.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText("markie@markiediamond.com");
+        const old = emailHint.textContent;
+        emailHint.textContent = "Copied!";
+        setTimeout(() => emailHint.textContent = old, 1400);
+      }catch(e){
+        const old = emailHint.textContent;
+        emailHint.textContent = "Copy failed";
+        setTimeout(() => emailHint.textContent = old, 1400);
+      }
+    });
+  </script>
+</body>
+</html>
