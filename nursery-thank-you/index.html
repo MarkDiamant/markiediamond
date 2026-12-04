@@ -622,9 +622,9 @@
     <p class="small2">Enjoyed Dreamy Joe? Here are the other seven books in the series (after <strong>Dreamy Joe &amp; Anxious Ant</strong>): gentle rhyming bedtime stories for ages 3 to 7.</p>
     <div class="grid7"><img src="/assets-covers-2.png" alt="Dreamy Joe book 2"><img src="/assets-covers-3.png" alt="Dreamy Joe book 3"><img src="/assets-covers-4.png" alt="Dreamy Joe book 4"><img src="/assets-covers-5.png" alt="Dreamy Joe book 5"><img src="/assets-covers-6.png" alt="Dreamy Joe book 6"><img src="/assets-covers-7.png" alt="Dreamy Joe book 7"><img src="/assets-covers-8.png" alt="Dreamy Joe book 8"></div>
     <div><span class="was" id="was" aria-label="Regular price">£49.99</span><span class="now" id="now">£39.99</span></div>
-    <p class="small2" id="note">£49.99 is the regular price of the Complete Collection (all 8 books, including Book 1). Books 2 to 8 for £39.99 saves you £10. Free postage to the UK and US.</p>
+    <p class="small2" id="note">£49.99 is the regular price of the Complete Collection (all 8 books, including Book 1). Books 2 to 8 for £39.99 saves you £10. Free postage.</p>
     <a class="buy2" id="buy" href="https://buy.stripe.com/6oU5kwcJF46y0r46sD8so0b">Get Books 2 to 8 for £39.99</a>
-    <p class="small2">Showing prices for <strong id="rname">the UK</strong> (<button type="button" id="rsw" class="lnk2">change region</button>)</p>
+    <p class="small2">Showing prices for <strong id="rname">the UK, Europe and nearby</strong> (<button type="button" id="rsw" class="lnk2">change region</button>)</p>
     <p class="small2">Secure checkout by Stripe. A special thank-you price for readers of Dreamy Joe.</p>
   </div>
 </div>
@@ -643,20 +643,21 @@
 <script>
 (function(){
   var R={
-    GB:{n:"the UK",was:"£49.99",now:"£39.99",save:"£10",url:"https://buy.stripe.com/6oU5kwcJF46y0r46sD8so0b"},
-    US:{n:"the US and rest of world",was:"$74.99",now:"$59.99",save:"$15",url:"https://buy.stripe.com/6oU7sEbFB0Um8XAcR18so0c"}
+    GB:{n:"the UK, Europe and nearby",was:"£49.99",now:"£39.99",save:"£10",url:"https://buy.stripe.com/6oU5kwcJF46y0r46sD8so0b"},
+    US:{n:"the Americas and rest of world",was:"$74.99",now:"$59.99",save:"$15",url:"https://buy.stripe.com/6oU7sEbFB0Um8XAcR18so0c"}
   };
   function guess(){
     try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
-      if(/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(tz))return "GB";}catch(e){}
-    return "US";
+      if(/^(America|Pacific|Australia)\//.test(tz))return "US";
+      if(/^Asia\//.test(tz)&&!/^Asia\/(Dubai|Muscat|Riyadh|Jerusalem|Tel_Aviv|Baghdad|Kuwait|Qatar|Bahrain|Tehran|Beirut|Amman|Damascus|Gaza|Hebron|Aden|Nicosia|Famagusta|Istanbul|Baku|Tbilisi|Yerevan)$/.test(tz))return "US";}catch(e){}
+    return "GB";
   }
   function show(k){var r=R[k];
     document.getElementById("was").textContent=r.was;
     document.getElementById("now").textContent=r.now;
     document.getElementById("rname").textContent=r.n;
     var b=document.getElementById("buy");b.href=r.url;b.textContent="Get Books 2 to 8 for "+r.now;
-    document.getElementById("note").textContent=r.was+" is the regular price of the Complete Collection (all 8 books, including Book 1). Books 2 to 8 for "+r.now+" saves you "+r.save+". Free postage to the UK and US.";
+    document.getElementById("note").textContent=r.was+" is the regular price of the Complete Collection (all 8 books, including Book 1). Books 2 to 8 for "+r.now+" saves you "+r.save+". Free postage.";
     document.documentElement.setAttribute("data-region",k);}
   var cur;try{cur=localStorage.getItem("djRegion")}catch(e){}
   if(!R[cur])cur=guess();
