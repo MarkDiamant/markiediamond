@@ -610,6 +610,7 @@
  .buy2{display:inline-block;margin:18px 0 8px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;font-size:1.15rem;box-shadow:var(--shadow2)}
  .grid7{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}.grid7 img{width:calc(25% - 8px);min-width:110px;margin:0}
  @media(max-width:760px){footer{flex-direction:column;align-items:center;text-align:center;gap:10px}.diamant-footer-credit{align-self:center;margin-left:0}}
+ .lnk2{background:none;border:0;padding:0;font:inherit;color:#3b82f6;text-decoration:underline;cursor:pointer}
  .small2{color:var(--muted);font-size:.95rem;line-height:1.5}
 </style>
 </head>
@@ -620,9 +621,10 @@
     <h1>Dreamy Joe, Books 2 to 8</h1>
     <p class="small2">You already have Book 1, <strong>Dreamy Joe &amp; Anxious Ant</strong>. This is the rest of the series: seven gentle rhyming bedtime stories for ages 3 to 7.</p>
     <div class="grid7"><img src="/assets-covers-2.png" alt="Dreamy Joe book 2"><img src="/assets-covers-3.png" alt="Dreamy Joe book 3"><img src="/assets-covers-4.png" alt="Dreamy Joe book 4"><img src="/assets-covers-5.png" alt="Dreamy Joe book 5"><img src="/assets-covers-6.png" alt="Dreamy Joe book 6"><img src="/assets-covers-7.png" alt="Dreamy Joe book 7"><img src="/assets-covers-8.png" alt="Dreamy Joe book 8"></div>
-    <div><span class="was" aria-label="Regular price £49.99">£49.99</span><span class="now">£39.99</span></div>
-    <p class="small2">£49.99 is the regular price of the Complete Collection (all 8 books, including Book 1). Books 2 to 8 for £39.99 saves you £10. Free postage to the UK and US.</p>
-    <a class="buy2" href="https://buy.stripe.com/6oU5kwcJF46y0r46sD8so0b">Get Books 2 to 8 for £39.99</a>
+    <div><span class="was" id="was" aria-label="Regular price">£49.99</span><span class="now" id="now">£39.99</span></div>
+    <p class="small2" id="note">£49.99 is the regular price of the Complete Collection (all 8 books, including Book 1). Books 2 to 8 for £39.99 saves you £10. Free postage to the UK and US.</p>
+    <a class="buy2" id="buy" href="https://buy.stripe.com/6oU5kwcJF46y0r46sD8so0b">Get Books 2 to 8 for £39.99</a>
+    <p class="small2">Showing prices for <strong id="rname">the UK</strong> (<button type="button" id="rsw" class="lnk2">change region</button>)</p>
     <p class="small2">Secure checkout by Stripe. This page is a private thank-you for people who received a free copy.</p>
   </div>
 </div>
@@ -638,6 +640,31 @@
         <strong class="credit-cta">Want something built?</strong>
       </a>
     </footer></div>
+<script>
+(function(){
+  var R={
+    GB:{n:"the UK",was:"£49.99",now:"£39.99",save:"£10",url:"https://buy.stripe.com/6oU5kwcJF46y0r46sD8so0b"},
+    US:{n:"the US and rest of world",was:"$74.99",now:"$59.99",save:"$15",url:"https://buy.stripe.com/6oU7sEbFB0Um8XAcR18so0c"}
+  };
+  function guess(){
+    try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+      if(/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(tz))return "GB";}catch(e){}
+    return "US";
+  }
+  function show(k){var r=R[k];
+    document.getElementById("was").textContent=r.was;
+    document.getElementById("now").textContent=r.now;
+    document.getElementById("rname").textContent=r.n;
+    var b=document.getElementById("buy");b.href=r.url;b.textContent="Get Books 2 to 8 for "+r.now;
+    document.getElementById("note").textContent=r.was+" is the regular price of the Complete Collection (all 8 books, including Book 1). Books 2 to 8 for "+r.now+" saves you "+r.save+". Free postage to the UK and US.";
+    document.documentElement.setAttribute("data-region",k);}
+  var cur;try{cur=localStorage.getItem("djRegion")}catch(e){}
+  if(!R[cur])cur=guess();
+  show(cur);
+  document.getElementById("rsw").addEventListener("click",function(){
+    cur=cur==="GB"?"US":"GB";try{localStorage.setItem("djRegion",cur)}catch(e){}show(cur);});
+})();
+</script>
 <script>document.getElementById("y")&&(document.getElementById("y").textContent=new Date().getFullYear())</script>
 </body>
 </html>
